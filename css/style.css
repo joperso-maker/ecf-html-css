@@ -64,12 +64,21 @@ HEADER
 }
 
 #top {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: white;
+    max-width: none;
+    width: 100%;
+    border: 1px solid var(--border-color);
+    box-shadow: 1px 1px 5px var(--border-color);
+    background-color: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(8px);
     display: flex;
     align-items: center;
     justify-content: space-around;
     gap: 2rem;
     .navbar {
-        position: sticky;
         display: flex;
         flex: 1;
         align-items: center;
@@ -81,16 +90,21 @@ HEADER
             margin-left: auto;
         }
         a {
+            display: inline-block;
+            padding: 0.1rem 0.3rem;
             transition: 
             background-color 0.2s ease-in-out,
             color 0.2s ease-in-out,
-            border-color 0.2s ease-in-out;
+            border-color 0.2s ease-in-out,
+            border-radius 0.2s ease-in-out,
+            transform 0.2s ease-in-out;
     }
         a:hover {
             background-color: var(--color-accent);
             color: var(--surface-color);
             padding: 0.1rem 0.3rem;
             border-radius: 8px;
+            transform: translateY(-5px);
         }        
     }
 }
@@ -125,7 +139,7 @@ h1 {
     > h1,
     > .poste,
     > p,
-    >ul {
+    > ul {
         grid-column: 1;
     }
 }
@@ -243,6 +257,7 @@ experience section
         color: var(--text-body);
     }
 }
+
 .timeline-item::before {
     content: "";
     position: absolute;
@@ -265,6 +280,7 @@ experience section
     width: 2px;
     height: 100%;
     background-color: var(--border-color);
+
 }
 .timeline-item:last-child::after {
     display: none;
